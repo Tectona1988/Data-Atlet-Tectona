@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kemajuan Atlet Voli</title>
+    <!-- Tailwind CSS CDN untuk Desain Modern -->
+    <script src="https://jsdelivr.net"></script>
+    <!-- Chart.js CDN untuk Grafik Kemajuan -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body class="bg-gray-100 font-sans pb-12">
+
+    <!-- HEADER -->
+    <header class="bg-blue-600 text-white shadow-md p-4 mb-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">🏐 VolleyProgress - Panel Pelatih</h1>
+            <span class="bg-blue-800 text-xs px-3 py-1 rounded-full font-semibold">Mode Pelatih (Admin)</span>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- KOLOM 1: FORM INPUT PELATIH -->
+        <div class="bg-white p-6 rounded-xl shadow-md h-fit">
+            <h2 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">➕ Input Data Kemajuan Atlet</h2>
+            <form id="formStatistik" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih Atlet</label>
+                    <select id="inputAtlet" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="Rivan Nurmulki">Rivan Nurmulki (Opposite)</option>
+                        <option value="Farhan Halim">Farhan Halim (Outside Hitter)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal Evaluasi</label>
+                    <input type="date" id="inputTanggal" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Tinggi Loncatan (cm)</label>
+                    <input type="number" id="inputLoncatan" placeholder="Contoh: 345" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Spike Sukses (%)</label>
+                        <input type="number" id="inputSpike" placeholder="85" max="100" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Block Sukses (%)</label>
+                        <input type="number" id="inputBlock" placeholder="70" max="100" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Serve Sukses (%)</label>
+                        <input type="number" id="inputServe" placeholder="75" max="100" required class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition">
+                    Simpan Performa
+                </button>
+            </form>
+        </div>
+
+        <!-- KOLOM 2 & 3: GRAFIK & RIWAYAT DATA -->
+        <div class="lg:col-span-2 space-y-8">
+            
+            <!-- GRAFIK VISUALISASI KEMAJUAN -->
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">📈 Grafik Tren Kemajuan Atlet</h2>
+                    <span class="text-sm font-semibold text-blue-600" id="namaAtletAktif">Rivan Nurmulki</span>
+                </div>
+                <div class="relative h-64">
+                    <canvas id="chartKemajuan"></canvas>
+                </div>
+            </div>
+
+            <!-- TABEL RIWAYAT DATA -->
+            <div class="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">📜 Log Data Masuk (Riwayat)</h2>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-700 text-sm border-b">
+                            <th class="p-3">Nama Atlet</th>
+                            <th class="p-3">Tanggal</th>
+                            <th class="p-3">Loncatan</th>
+                            <th class="p-3">Spike</th>
+                            <th class="p-3">Block</th>
+                            <th class="p-3">Serve</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelLog" class="text-gray-600 text-sm division-y">
+                        <!-- Data Statis Awal -->
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3 font-semibold">Rivan Nurmulki</td>
+                            <td class="p-3">2026-08-10</td>
+                            <td class="p-3">340 cm</td>
+                            <td class="p-3 text-green-600">80%</td>
+                            <td class="p-3 text-blue-600">65%</td>
+                            <td class="p-3 text-orange-600">70%</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3 font-semibold">Rivan Nurmulki</td>
+                            <td class="p-3">2026-08-25</td>
+                            <td class="p-3">345 cm</td>
+                            <td class="p-3 text-green-600">85%</td>
+                            <td class="p-3 text-blue-600">72%</td>
+                            <td class="p-3 text-orange-600">78%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT (Simulasi Chart & Input) -->
+    <script>
+        // Data Awal Grafik (Simulasi database)
+        const labelsTanggal = ['2026-08-10', '2026-08-25'];
+        const dataSpike =;
+        const dataBlock =;
+        const dataServe =;
+
+        // Inisialisasi Chart.js
+        const ctx = document.getElementById('chartKemajuan').getContext('2d');
+        const chartKemajuan = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labelsTanggal,
+                datasets: [
+                    { label: 'Spike Sukses (%)', data: dataSpike, borderColor: '#16a34a', tension: 0.3, fill: false },
+                    { label: 'Block Sukses (%)', data: dataBlock, borderColor: '#2563eb', tension: 0.3, fill: false },
+                    { label: 'Serve Sukses (%)', data: dataServe, borderColor: '#ea580c', tension: 0.3, fill: false }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Event saat Pelatih klik "Simpan Performa"
+        document.getElementById('formStatistik').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil Nilai Form
+            const atlet = document.getElementById('inputAtlet').value;
+            const tanggal = document.getElementById('inputTanggal').value;
+            const loncatan = document.getElementById('inputLoncatan').value;
+            const spike = document.getElementById('inputSpike').value;
+            const block = document.getElementById('inputBlock').value;
+            const serve = document.getElementById('inputServe').value;
+
+            // 1. Update Grafik (Hanya jika atlet yang aktif dipilih)
+            document.getElementById('namaAtletAktif').innerText = atlet;
+            chartKemajuan.data.labels.push(tanggal);
+            chartKemajuan.data.datasets[0].data.push(Number(spike));
+            chartKemajuan.data.datasets[1].data.push(Number(block));
+            chartKemajuan.data.datasets[2].data.push(Number(serve));
+            chartKemajuan.update();
+
+            // 2. Tambah Baris ke Tabel Log Riwayat
+            const tabel = document.getElementById('tabelLog');
+            const barisBaru = `
+                <tr class="border-b bg-yellow-50 hover:bg-gray-50">
+                    <td class="p-3 font-semibold">${atlet}</td>
+                    <td class="p-3">${tanggal}</td>
+                    <td class="p-3">${loncatan} cm</td>
+                    <td class="p-3 text-green-600">${spike}%</td>
+                    <td class="p-3 text-blue-600">${block}%</td>
+                    <td class="p-3 text-orange-600">${serve}%</td>
+                </tr>
+            `;
+            tabel.insertAdjacentHTML('beforeend', barisBaru);
+
+            // Reset form input setelah klik simpan
+            document.getElementById('formStatistik').reset();
+            alert('Data performa berhasil direkam oleh Pelatih!');
+        });
+    </script>
+</body>
+</html>
